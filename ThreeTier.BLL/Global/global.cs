@@ -1,0 +1,11 @@
+﻿global using ThreeTier.BLL.Service.Abstraction;
+global using ThreeTier.BLL.ModelVM.Employee;
+global using ThreeTier.BLL.ModelVM.ResponseResult;
+global using ThreeTier.DAL.Repo.Abstraction;
+global using ThreeTier.DAL.Repo.Impelementation;
+global using Microsoft.Extensions.DependencyInjection;
+global using ThreeTier.BLL.Service.Impelementation;
+global using AutoMapper;
+global using ThreeTier.DAL.Entity;
+global using Microsoft.AspNetCore.Http;
+global using ThreeTier.BLL.ModelVM.Dept;

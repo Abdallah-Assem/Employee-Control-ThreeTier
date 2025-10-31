@@ -1,0 +1,16 @@
+﻿@using ThreeTier.BLL.ModelVM.Employee
+@using ThreeTier.BLL.ModelVM.ResponseResult
+@model Response<List<GetEmployeeVM>>
+
+
+    @if(Model.IsHaveErrorOrNo)
+{
+    <p>@Model.errorMessage</p>
+}
+else
+{
+    @foreach (var item in Model.result)
+    {
+        <p>@item.Name</p>
+    }
+}

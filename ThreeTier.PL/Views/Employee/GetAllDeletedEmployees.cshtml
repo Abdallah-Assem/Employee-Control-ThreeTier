@@ -1,0 +1,206 @@
+﻿@using ThreeTier.BLL.ModelVM.Employee
+@using ThreeTier.BLL.ModelVM.ResponseResult
+
+@model Response<List<GetEmployeeVM>>
+
+<style>
+    body {
+        background-color: #0d1117;
+        color: #e6edf3;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .custom-table {
+        width: 85%;
+        margin: 50px auto;
+        border-collapse: collapse;
+        border: 1px solid #30363d;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+        background-color: #161b22;
+    }
+
+        .custom-table th {
+            background-color: #21262d;
+            color: #58a6ff;
+            text-align: center;
+            padding: 15px;
+            font-size: 1rem;
+            text-transform: uppercase;
+            border-bottom: 1px solid #30363d;
+        }
+
+        .custom-table td {
+            text-align: center;
+            padding: 12px;
+            border-bottom: 1px solid #30363d;
+            transition: background 0.3s ease, color 0.3s ease;
+        }
+
+        .custom-table tr:hover td {
+            background-color: #1f6feb33;
+            color: #ffffff;
+        }
+
+        .custom-table tr:last-child td {
+            border-bottom: none;
+        }
+
+    .table-title {
+        text-align: center;
+        color: #58a6ff;
+        margin-top: 30px;
+        margin-bottom: -10px;
+        font-size: 1.8rem;
+        font-weight: bold;
+        letter-spacing: 1px;
+    }
+
+    /* Buttons */
+    .btn {
+        display: inline-block;
+        padding: 8px 14px;
+        border-radius: 6px;
+        font-weight: 600;
+        text-decoration: none;
+        color: white;
+        transition: all 0.3s ease;
+        margin: 0 4px;
+        font-size: 0.9rem;
+    }
+
+    .btn-edit {
+        background-color: #238636;
+        border: 1px solid #2ea043;
+    }
+
+        .btn-edit:hover {
+            background-color: #2ea043;
+            box-shadow: 0 0 8px #2ea04399;
+            transform: translateY(-2px);
+        }
+
+    .btn-delete {
+        background-color: #da3633;
+        border: 1px solid #f85149;
+    }
+
+        .btn-delete:hover {
+            background-color: #f85149;
+            box-shadow: 0 0 8px #f8514999;
+            transform: translateY(-2px);
+        }
+
+    .btn-create {
+        display: block;
+        width: 180px;
+        text-align: center;
+        margin: 20px auto 10px auto;
+        background-color: #58a6ff;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        padding: 10px;
+        text-decoration: none;
+        transition: all 0.3s ease;
+    }
+
+        .btn-create:hover {
+            background-color: #79c0ff;
+            box-shadow: 0 0 10px #58a6ff77;
+            transform: translateY(-2px);
+        }
+    /* Profile image styling */
+    .profile-img {
+        width: 90px;
+        height: 90px;
+        border-radius: 50%;
+        object-fit: cover;
+        border: 2px solid #58a6ff;
+        box-shadow: 0 0 10px #58a6ff33;
+        transition: all 0.3s ease;
+    }
+
+        .profile-img:hover {
+            transform: scale(1.1);
+            box-shadow: 0 0 15px #58a6ff66;
+            border-color: #79c0ff;
+        }
+
+    .btn-download {
+        display: inline-block;
+        margin-top: 6px;
+        padding: 6px 10px;
+        border-radius: 6px;
+        background-color: #21262d;
+        color: #58a6ff;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        border: 1px solid #30363d;
+        transition: all 0.3s ease;
+    }
+
+        .btn-download:hover {
+            background-color: #1f6feb33;
+            color: #79c0ff;
+            border-color: #58a6ff;
+            box-shadow: 0 0 8px #58a6ff55;
+        }
+
+</style>
+
+<h2 class="table-title">@SharedLocalizer["listDeletedEmployee"]</h2>
+@if (Model.IsHaveErrorOrNo)
+{
+    <p>@Model.errorMessage</p>
+}
+else
+{
+    <table class="custom-table">
+        <thead>
+            <tr>
+                <th>@SharedLocalizer["Id"]</th>
+                <th>@SharedLocalizer["Name"]</th>
+                <th>@SharedLocalizer["salary"]</th>
+                <th>@SharedLocalizer["age"]</th>
+                <th>@SharedLocalizer["department"]</th>
+                <th>@SharedLocalizer["profileImage"]</th>
+                <th>@SharedLocalizer["actions"]</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var emp in Model.result)
+            {
+                <tr>
+                    <td>@emp.Id</td>
+                    <td>@emp.Name</td>
+                    <td>@emp.Salary</td>
+                    <td>@emp.Age</td>
+                    <td>@emp.Department.Name</td>
+                    <td>
+                        @if (emp.File == null)
+                        {
+                            <img class="profile-img" src="~/Files/DefaultImage.jpg" />
+                        }
+                        else
+                        {
+                            <img class="profile-img" src="~/Files/@emp.File" />
+                            <br />
+                            <a download href="~/Files/@emp.File" class="btn-download">⬇ @SharedLocalizer["download"]</a>
+                        }
+                    </td>
+                    <td>
+                        <a asp-action="EditEmployee" asp-route-id="@emp.Id" class="btn btn-edit">✏️ @SharedLocalizer["edit"]</a>
+                        <a asp-action="Delete" asp-route-id="@emp.Id" class="btn btn-delete"
+                           onclick="return confirm('@SharedLocalizer["restoreWarning"]');">
+                            🔄️ @SharedLocalizer["restore"]
+                        </a>
+                        <a asp-action="GetEmployee" asp-route-id="@emp.Id" class="btn btn-edit">@SharedLocalizer["view"]</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}

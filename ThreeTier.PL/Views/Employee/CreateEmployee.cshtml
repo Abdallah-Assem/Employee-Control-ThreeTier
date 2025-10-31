@@ -1,0 +1,170 @@
+﻿@using ThreeTier.BLL.ModelVM.Employee
+@using ThreeTier.BLL.ModelVM.Dept
+@using ThreeTier.BLL.ModelVM.ResponseResult
+@using ThreeTier.BLL.Service.Abstraction
+@inject IDepartmentService dept
+@model CreateEmployeeVM
+@{
+    var Departments = dept.GetDepartments();
+}
+<style>
+    body {
+        background-color: #0d1117;
+        color: #e6edf3;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .form-container {
+        width: 28rem;
+        margin: 60px auto;
+        background-color: #161b22;
+        border: 1px solid #30363d;
+        border-radius: 12px;
+        padding: 30px;
+        box-shadow: 0 0 25px rgba(0, 0, 0, 0.6);
+    }
+
+    .form-title {
+        text-align: center;
+        color: #58a6ff;
+        font-size: 1.6rem;
+        font-weight: bold;
+        margin-bottom: 25px;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+    }
+
+    .form-group {
+        margin-bottom: 18px;
+    }
+
+    label {
+        display: block;
+        font-weight: 600;
+        margin-bottom: 6px;
+        color: #9da7b1;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #30363d;
+        background-color: #0d1117;
+        color: #e6edf3;
+        transition: border-color 0.3s, box-shadow 0.3s;
+    }
+
+        .form-control:focus {
+            border-color: #58a6ff;
+            box-shadow: 0 0 8px #58a6ff66;
+            outline: none;
+        }
+
+    .btn-submit {
+        width: 100%;
+        padding: 12px;
+        border: none;
+        border-radius: 8px;
+        background-color: #238636;
+        color: white;
+        font-weight: 600;
+        font-size: 1rem;
+        cursor: pointer;
+        transition: background 0.3s ease, transform 0.2s ease;
+    }
+
+        .btn-submit:hover {
+            background-color: #2ea043;
+            transform: translateY(-2px);
+        }
+
+    .btn-cancel {
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        color: #58a6ff;
+        text-decoration: none;
+        transition: color 0.3s ease;
+    }
+
+        .btn-cancel:hover {
+            color: #79c0ff;
+            text-decoration: underline;
+        }
+
+    select.form-control {
+        appearance: none;
+        -webkit-appearance: none;
+        -moz-appearance: none;
+        background-color: #0d1117;
+        color: #e6edf3;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border: 1px solid #30363d;
+        background-image: url("data:image/svg+xml;charset=US-ASCII,%3Csvg xmlns='http://www.w3.org/2000/svg' fill='%23e6edf3' viewBox='0 0 24 24'%3E%3Cpath d='M7 10l5 5 5-5z'/%3E%3C/svg%3E");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        background-size: 18px;
+        cursor: pointer;
+    }
+
+        select.form-control:focus {
+            border-color: #58a6ff;
+            box-shadow: 0 0 8px #58a6ff66;
+            outline: none;
+        }
+
+</style>
+
+<div class="form-container">
+    <h2 class="form-title">@SharedLocalizer["createNewEmployee"]</h2>
+
+    <form asp-action="CreateEmployee" asp-controller="Employee" enctype="multipart/form-data">
+        @if (ViewBag.Error != null)
+        {
+            <p>@ViewBag.Error</p>
+        }
+        <div class="form-group">
+            <label asp-for="Name">@SharedLocalizer["Name"]</label>
+            <input asp-for="Name" class="form-control" placeholder="@SharedLocalizer["namePlaceholder"]" />
+            <span class="text-danger" asp-validation-for="Name"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Salary">@SharedLocalizer["salary"]</label>
+            <input asp-for="Salary" class="form-control" placeholder="@SharedLocalizer["salaryPlaceholder"]" />
+            <span class="text-danger" asp-validation-for="Salary"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Age">@SharedLocalizer["age"]</label>
+            <input asp-for="Age" class="form-control" placeholder="@SharedLocalizer["agePlaceholder"]" />
+            <span class="text-danger" asp-validation-for="Age"></span>
+        </div>
+        <div class="form-group">
+            <label asp-for="Image">@SharedLocalizer["profileImage"]</label>
+            <input asp-for="Image" type="file" class="form-control" placeholder="Select Profile Image" />
+            <span class="text-danger" asp-validation-for="Image"></span>
+        </div>
+        @if ( Departments.IsHaveErrorOrNo)
+        {
+            <p>@Departments.errorMessage</p>
+        }
+        else
+        {
+            <div class="form-group">
+                <label asp-for="DeptId">@SharedLocalizer["department"]</label>
+                <select asp-for="DeptId" class="form-control" aria-label="Default select example">
+                    @foreach (var item in Departments.result)
+                    {
+                        <option value="@item.DeptId">@item.Name</option>
+                    }
+                </select>
+                <span class="text-danger" asp-validation-for="DeptId"></span>
+            </div>
+            <button type="submit" class="btn-submit">@SharedLocalizer["add"] ➕</button>
+        }
+
+        
+        <a asp-action="GetAllEmployees" class="btn-cancel">← @SharedLocalizer["backToList"]</a>
+    </form>
+</div>
